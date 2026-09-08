@@ -1,463 +1,133 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ярослав | Python-разработчик бизнес-систем</title>
-<meta name="description" content="Python-разработчик: бизнес-системы, бронирование, оплаты, админ-панели, Telegram-уведомления, парсинг, автоматизация и деплой на VPS.">
-<meta property="og:title" content="Ярослав | Python-разработчик бизнес-систем">
-<meta property="og:description" content="Разрабатываю сайты с админками, системы бронирования, интеграции оплат, Telegram-уведомления, парсинг и автоматизацию бизнес-процессов.">
-<meta property="og:type" content="website">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --bg: #ffffff;
-    --surface: #f9fafb;
-    --surface-strong: #f3f4f6;
-    --text-main: #111827;
-    --text-muted: #6b7280;
-    --border: #e5e7eb;
-    --accent: #2563eb;
-    --success: #10b981;
-  }
-
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-
-  body {
-    background: var(--bg);
-    color: var(--text-main);
-    font-family: 'Inter', sans-serif;
-    font-size: 16px;
-    line-height: 1.6;
-    -webkit-font-smoothing: antialiased;
-  }
-
-  a { color: inherit; text-decoration: none; }
-
-  .container {
-    max-width: 960px;
-    margin: 0 auto;
-    padding: 0 24px;
-  }
-
-  header {
-    padding: 96px 0 72px;
-    border-bottom: 1px solid var(--border);
-  }
-
-  .status-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 13px;
-    font-weight: 500;
-    color: var(--text-muted);
-    margin-bottom: 32px;
-  }
-
-  .status-badge::before {
-    content: '';
-    width: 8px;
-    height: 8px;
-    background: var(--success);
-    border-radius: 50%;
-  }
-
-  h1 {
-    font-size: clamp(34px, 6vw, 56px);
-    font-weight: 800;
-    line-height: 1.08;
-    letter-spacing: -0.02em;
-    margin-bottom: 24px;
-    max-width: 860px;
-  }
-
-  .hero-desc {
-    font-size: 18px;
-    color: var(--text-muted);
-    max-width: 720px;
-    margin-bottom: 40px;
-  }
-
-  .tech-stack {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 48px;
-  }
-
-  .tech-tag {
-    padding: 6px 12px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    font-size: 13px;
-    font-weight: 500;
-    color: var(--text-main);
-  }
-
-  .actions {
-    display: flex;
-    gap: 16px;
-    flex-wrap: wrap;
-  }
-
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 14px 28px;
-    font-size: 15px;
-    font-weight: 600;
-    transition: all 0.2s;
-    cursor: pointer;
-  }
-
-  .btn-primary {
-    background: var(--text-main);
-    color: #fff;
-  }
-
-  .btn-primary:hover {
-    background: #000;
-    transform: translateY(-2px);
-  }
-
-  .btn-outline {
-    background: transparent;
-    color: var(--text-main);
-    border: 1px solid var(--text-main);
-  }
-
-  .btn-outline:hover {
-    background: var(--surface);
-    transform: translateY(-2px);
-  }
-
-  section {
-    padding: 80px 0;
-    border-bottom: 1px solid var(--border);
-  }
-
-  .section-header {
-    margin-bottom: 48px;
-  }
-
-  .section-label {
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--text-muted);
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    margin-bottom: 12px;
-  }
-
-  h2 {
-    font-size: 32px;
-    font-weight: 800;
-    letter-spacing: -0.01em;
-  }
-
-  .grid-2 {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-    gap: 32px;
-  }
-
-  .grid-3 {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 24px;
-  }
-
-  .card {
-    padding: 32px;
-    border: 1px solid var(--border);
-    background: var(--bg);
-    transition: border-color 0.2s;
-  }
-
-  .card:hover { border-color: var(--text-main); }
-
-  .card-featured {
-    grid-column: 1 / -1;
-    background: var(--surface);
-  }
-
-  .card-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 16px;
-    margin-bottom: 16px;
-  }
-
-  .card-title {
-    font-size: 20px;
-    font-weight: 600;
-  }
-
-  .card-badge {
-    flex: 0 0 auto;
-    font-size: 12px;
-    font-weight: 500;
-    padding: 4px 8px;
-    background: #fff;
-    color: var(--text-muted);
-    border: 1px solid var(--border);
-  }
-
-  .card-desc {
-    font-size: 15px;
-    color: var(--text-muted);
-    margin-bottom: 24px;
-    line-height: 1.6;
-  }
-
-  .case-points {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 12px;
-    margin-top: 24px;
-  }
-
-  .case-point {
-    padding: 14px 16px;
-    background: #fff;
-    border: 1px solid var(--border);
-    font-size: 14px;
-    font-weight: 500;
-  }
-
-  .case-screens {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 16px;
-    margin-top: 28px;
-  }
-
-  .case-screen {
-    display: block;
-    overflow: hidden;
-    border: 1px solid var(--border);
-    background: #fff;
-  }
-
-  .case-screen img {
-    display: block;
-    width: 100%;
-    height: auto;
-  }
-
-  .case-screen figcaption {
-    padding: 12px 14px;
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--text-main);
-    border-top: 1px solid var(--border);
-  }
-
-  .card-link {
-    font-size: 14px;
-    font-weight: 600;
-    color: var(--accent);
-  }
-
-  .card-link:hover { text-decoration: underline; }
-
-  .price {
-    font-size: 24px;
-    font-weight: 800;
-    margin-bottom: 8px;
-  }
-
-  footer {
-    padding: 40px 0;
-    font-size: 14px;
-    color: var(--text-muted);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-
-  @media (max-width: 600px) {
-    header { padding: 60px 0; }
-    h1 { font-size: 32px; }
-    h2 { font-size: 28px; }
-    .grid-2, .grid-3 { grid-template-columns: 1fr; }
-    .card { padding: 24px; }
-    .card-header { flex-direction: column; }
-    footer { flex-direction: column; gap: 16px; text-align: center; }
-  }
-</style>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ярослав Мишуков — сайты, боты и автоматизация</title>
+<meta name="description" content="Сайты с админкой, Telegram-боты и внутренние инструменты для бизнеса. Примеры работ: СерБирия, система бронирования, Nova Flow.">
+<meta name="theme-color" content="#f6f7f9">
+<meta property="og:title" content="Ярослав Мишуков — сайты, боты и автоматизация">
+<meta property="og:description" content="От небольшой доработки до внутренней системы. Посмотрите проекты и напишите о своей задаче.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://jaroslavmishukov.github.io/portfolio/">
+<meta property="og:image" content="https://jaroslavmishukov.github.io/portfolio/assets/serbiriya.png">
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-
-<div class="container">
-  <header>
-    <div class="status-badge">Доступен для новых проектов</div>
-    <h1>Ярослав. Python-разработчик бизнес-систем, автоматизации и интеграций.</h1>
-    <p class="hero-desc">Разрабатываю сайты с админками, системы бронирования, Telegram-ботов, парсеры и внутренние инструменты для бизнеса. Беру задачу от логики и базы данных до оплаты, уведомлений, деплоя на VPS и поддержки после запуска.</p>
-
-    <div class="tech-stack">
-      <span class="tech-tag">Python</span>
-      <span class="tech-tag">FastAPI</span>
-      <span class="tech-tag">PostgreSQL</span>
-      <span class="tech-tag">SQLAlchemy</span>
-      <span class="tech-tag">Alembic</span>
-      <span class="tech-tag">Jinja2</span>
-      <span class="tech-tag">Docker</span>
-      <span class="tech-tag">nginx</span>
-      <span class="tech-tag">ЮKassa</span>
-      <span class="tech-tag">Telegram Bot API</span>
-      <span class="tech-tag">pytest</span>
-    </div>
-
-    <div class="actions">
-      <a href="https://t.me/lMeXaNl" class="btn btn-primary" target="_blank" rel="noopener">Обсудить проект</a>
-      <a href="https://kwork.ru/user/lmexanl" class="btn btn-outline" target="_blank" rel="noopener">Kwork</a>
-    </div>
-  </header>
-
-  <section>
-    <div class="section-header">
-      <div class="section-label">Портфолио</div>
-      <h2>Реализованные проекты</h2>
-    </div>
-    <div class="grid-2">
-      <div class="card card-featured">
-        <div class="card-header">
-          <div class="card-title">Озеро Гармония Чудес — система бронирования для базы отдыха</div>
-          <div class="card-badge">Production-ready</div>
-        </div>
-        <p class="card-desc">Разработал сайт-витрину и административную систему для бронирования беседок и бань. В проекте есть онлайн-заявки, календарь занятости, ручные брони, роли сотрудников, оплата через ЮKassa, Telegram-уведомления, QR-проверка посещений, финансовые отчеты, юридические согласия и production-деплой через Docker, PostgreSQL, nginx и HTTPS.</p>
-        <div class="case-points">
-          <div class="case-point">FastAPI + async SQLAlchemy + PostgreSQL</div>
-          <div class="case-point">Админка, owner-панель и superadmin</div>
-          <div class="case-point">ЮKassa: платежи, sandbox/production, возвраты</div>
-          <div class="case-point">Docker Compose, nginx, Let's Encrypt, backup/restore</div>
-          <div class="case-point">Telegram-уведомления с быстрыми действиями</div>
-          <div class="case-point">pytest-тесты бизнес-логики и деплоя</div>
-        </div>
-        <div class="case-screens" aria-label="Скриншоты проекта Озеро Гармония Чудес">
-          <figure class="case-screen">
-            <img src="assets/ozero/ozero-owner-dashboard.png" alt="Панель владельца со статистикой бронирований">
-            <figcaption>Панель владельца и статистика</figcaption>
-          </figure>
-          <figure class="case-screen">
-            <img src="assets/ozero/ozero-finance-report.png" alt="Финансовый отчет с бронированиями и поступлениями">
-            <figcaption>Финансы и Excel-отчеты</figcaption>
-          </figure>
-          <figure class="case-screen">
-            <img src="assets/ozero/ozero-admin-instructions.png" alt="Инструкции администратора внутри системы">
-            <figcaption>Инструкции для администраторов</figcaption>
-          </figure>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-header">
-          <div class="card-title">Nova Flow — сервис подписок через чат-бота</div>
-          <div class="card-badge">Live</div>
-        </div>
-        <p class="card-desc">Автономный сервис для управления доступом и подписками через чат-бота. Реализована интеграция оплат, автоматизация пользовательских сценариев и администрирование сервиса.</p>
-        <a href="https://t.me/nova_flow_bot" class="card-link" target="_blank" rel="noopener">Смотреть проект →</a>
-      </div>
-
-      <div class="card">
-        <div class="card-header">
-          <div class="card-title">Fun3h — агрегатор и автопостинг контента</div>
-          <div class="card-badge">Live</div>
-        </div>
-        <p class="card-desc">Парсинг контента из социальных сетей и RSS, подготовка публикаций, AI-генерация изображений и автоматическая публикация по расписанию. Более 3000 опубликованных постов без ручного управления.</p>
-        <a href="https://t.me/Fun3h" class="card-link" target="_blank" rel="noopener">Смотреть проект →</a>
-      </div>
-
-      <div class="card">
-        <div class="card-header">
-          <div class="card-title">Парсер бизнес-каталогов</div>
-          <div class="card-badge">B2B</div>
-        </div>
-        <p class="card-desc">Масштабный сбор данных о компаниях из открытых источников: названия, телефоны, адреса, категории. Очистка, нормализация и выгрузка данных для продаж и аналитики.</p>
-      </div>
-
-      <div class="card">
-        <div class="card-header">
-          <div class="card-title">Боты-воронки для бизнеса</div>
-          <div class="card-badge">B2B</div>
-        </div>
-        <p class="card-desc">Чат-боты для сбора заявок, записи клиентов, уведомлений менеджеров и интеграции с таблицами, CRM или внутренними системами. Настройка сценариев, базы данных и отчетности.</p>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="section-header">
-      <div class="section-label">Что делаю</div>
-      <h2>Форматы сотрудничества</h2>
-    </div>
-    <div class="grid-3">
-      <div class="card">
-        <div class="price">от 25 000 ₽</div>
-        <div class="card-title" style="margin-bottom: 12px; font-size: 16px;">Система бронирования или записи</div>
-        <p class="card-desc" style="margin-bottom: 0;">Сайт, календарь, база данных, админка, статусы заявок, уведомления, оплата и отчеты для владельца.</p>
-      </div>
-      <div class="card">
-        <div class="price">от 15 000 ₽</div>
-        <div class="card-title" style="margin-bottom: 12px; font-size: 16px;">Telegram-бот или внутренняя автоматизация</div>
-        <p class="card-desc" style="margin-bottom: 0;">Сбор заявок, сценарии, личные кабинеты, уведомления, интеграции с таблицами, API, CRM и платежами.</p>
-      </div>
-      <div class="card">
-        <div class="price">от 10 000 ₽</div>
-        <div class="card-title" style="margin-bottom: 12px; font-size: 16px;">Парсинг и обработка данных</div>
-        <p class="card-desc" style="margin-bottom: 0;">Сбор товаров, контактов, цен или публикаций из открытых источников. Очистка, дедупликация и выгрузка в удобном формате.</p>
-      </div>
-      <div class="card">
-        <div class="price">от 12 000 ₽</div>
-        <div class="card-title" style="margin-bottom: 12px; font-size: 16px;">Деплой и поддержка на VPS</div>
-        <p class="card-desc" style="margin-bottom: 0;">Docker, PostgreSQL, nginx, HTTPS, healthcheck, логи, резервные копии и инструкция по эксплуатации.</p>
-      </div>
-      <div class="card">
-        <div class="price">от 8 000 ₽</div>
-        <div class="card-title" style="margin-bottom: 12px; font-size: 16px;">Интеграция оплат</div>
-        <p class="card-desc" style="margin-bottom: 0;">Подключение ЮKassa, статусы платежей, webhooks, возвраты, разделение тестового и боевого режимов.</p>
-      </div>
-      <div class="card">
-        <div class="price">по задаче</div>
-        <div class="card-title" style="margin-bottom: 12px; font-size: 16px;">Доработка существующих проектов</div>
-        <p class="card-desc" style="margin-bottom: 0;">Разбор кода, исправление ошибок, добавление функций, тесты, оптимизация и подготовка проекта к запуску.</p>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="section-header">
-      <div class="section-label">Research & Development</div>
-      <h2>Сложные инженерные задачи</h2>
-    </div>
-    <div class="grid-2">
-      <div class="card">
-        <div class="card-header">
-          <div class="card-title">3D-конфигуратор металлоконструкций</div>
-          <div class="card-badge">В разработке</div>
-        </div>
-        <p class="card-desc">Проектирование логики масштабируемого конфигуратора, калькулятора расчетов и автоматизированной генерации архитектурных чертежей под параметры заказчика.</p>
-      </div>
-
-      <div class="card">
-        <div class="card-header">
-          <div class="card-title">Защита API-ключей на GitHub</div>
-          <div class="card-badge">Open Source / R&D</div>
-        </div>
-        <p class="card-desc">Инструмент для мониторинга утечек чувствительных данных в открытых репозиториях: автоматическое сканирование кода, уведомления разработчиков и работа с безопасностью.</p>
-      </div>
-    </div>
-  </section>
-
-  <footer>
-    <div>Ярослав · Python-разработчик · Новосибирск</div>
-    <div>Самозанятый</div>
-  </footer>
+<a class="skip" href="#main">К содержанию</a>
+<header class="header wrap"><a class="brand" href="#main">ЯМ<span>Ярослав Мишуков</span></a>
+<nav aria-label="Основная навигация"><a href="#work">Работы</a><a href="#approach">О работе</a><a class="nav-contact" href="https://t.me/lMeXaNl" target="_blank" rel="noopener noreferrer">Написать в Telegram ↗</a>
+</nav>
+</header>
+<main id="main">
+<section class="hero wrap" aria-labelledby="hero-title">
+<p class="eyebrow">Независимый разработчик · Новосибирск</p>
+<h1 id="hero-title">Сайты, боты<br>и <span>автоматизация.</span>
+</h1>
+<div class="hero-bottom">
+<p>Помогаю принимать заявки, работать с данными и убирать повторяющиеся действия. Берусь и за небольшие задачи.</p><a class="button" href="#work">Посмотреть работы <span aria-hidden="true">↓</span></a>
 </div>
-
-</body>
-</html>
+</section>
+<section class="work wrap" id="work" aria-labelledby="work-title">
+<h2 id="work-title">Примеры работ</h2>
+<article class="case" id="serbiriya">
+<div class="case-heading"><span class="case-number">01 /</span>
+<h3>СерБирия</h3><span class="status">Сайт работает</span>
+</div>
+<a class="project-image" href="https://xn--90ahka1bcc2j.xn--p1ai/" target="_blank" rel="noopener noreferrer" aria-label="Открыть сайт НКО СерБирия"><img src="assets/serbiriya.png" alt="Главная страница НКО СерБирия" fetchpriority="high" width="1440" height="1000"></a>
+<div class="case-body">
+<div>
+<p class="case-type">Сайт некоммерческой организации</p>
+<p>Собрал в одном месте информацию об организации, её программах и мероприятиях. Добавил фотографии, видео и документы, отдельную страницу в защиту озера.</p>
+</div>
+<div>
+<p class="role">Моя работа</p>
+<p>Разработка сайта и дальнейшее обслуживание: публикация материалов, небольшие правки и техническая поддержка.</p><a class="text-link" href="https://xn--90ahka1bcc2j.xn--p1ai/" target="_blank" rel="noopener noreferrer">Открыть сайт ↗</a>
+</div>
+</div>
+</article>
+<article class="case" id="ozero">
+<div class="case-heading"><span class="case-number">02 /</span>
+<h3>Озеро Гармония Чудес</h3><span class="status">Ожидает внедрения</span>
+</div>
+<div class="ozero-layout">
+<div class="ozero-copy">
+<p class="case-type">Система бронирования для базы отдыха</p>
+<p>Сайт для гостей и рабочий кабинет для сотрудников: бронирование беседок и бань, календарь занятости, оплата и уведомления.</p>
+<p>Для владельца — сводка по бронированиям и финансовые отчёты. Для администратора — ручное добавление броней и работа со статусами.</p>
+<p class="project-note">Система разработана. Заказчик пока не начал её использовать в работе базы отдыха.</p>
+<details><summary>Что внутри и на чём сделано</summary>
+<p>Роли сотрудников, ЮKassa, уведомления в Telegram, QR-проверка посещений, выгрузка отчётов в Excel.</p>
+<p>Python · FastAPI · PostgreSQL · Docker · nginx</p>
+</details>
+</div>
+<figure class="dashboard"><a href="assets/ozero/ozero-owner-dashboard.png" target="_blank" rel="noopener" aria-label="Открыть снимок панели владельца в полном размере"><img src="assets/ozero/ozero-owner-dashboard.png" loading="lazy" alt="Панель владельца: бронирования и показатели базы отдыха" width="1895" height="920"></a><figcaption>Панель владельца · нажмите для увеличения</figcaption>
+</figure>
+</div>
+<div class="screens"><a href="assets/ozero/ozero-finance-report.png" target="_blank" rel="noopener"><img src="assets/ozero/ozero-finance-report.png" loading="lazy" alt="Экран финансового отчёта" width="1902" height="923">Финансовые отчёты ↗</a><a href="assets/ozero/ozero-admin-instructions.png" target="_blank" rel="noopener"><img src="assets/ozero/ozero-admin-instructions.png" loading="lazy" alt="Экран управления бронированиями" width="1900" height="914">Управление бронированиями ↗</a>
+</div>
+</article>
+<div class="own-projects" id="automation">
+<h3>Собственные проекты</h3>
+<div class="own-grid">
+<article><span class="project-index">03 / Telegram</span>
+<h4>Nova Flow</h4>
+<p>Сервис подписок через Telegram-бота. Оплата, управление доступом и подписками, администрирование сервиса.</p><a class="text-link" href="https://t.me/nova_flow_bot" target="_blank" rel="noopener noreferrer">Открыть бота ↗</a>
+</article>
+<article><span class="project-index">04 / Работа с контентом</span>
+<h4>Fun3h</h4>
+<p>Сбор материалов из источников, подготовка публикаций и отправка в Telegram по расписанию.</p><a class="text-link" href="https://t.me/Fun3h" target="_blank" rel="noopener noreferrer">Открыть канал ↗</a>
+</article>
+</div>
+</div>
+</section>
+<section class="engineering wrap" id="engineering" aria-labelledby="engineering-title">
+<div>
+<p class="eyebrow">Опыт за пределами кода</p>
+<h2 id="engineering-title">Знаком с работой<br>в металлоконструкциях.</h2>
+</div>
+<div class="engineering-copy">
+<p>Работал с чертежами и спецификациями. Когда в чертежах не было спецификации, собирал её для работы. Позже подготовил инструмент, который помогает извлекать позиции и сводить их в таблицу.</p>
+<p>Поэтому мне интересны задачи на стыке разработки и производства: расчёты, подготовка документов, перенос логики из Excel в удобный рабочий интерфейс.</p>
+</div>
+</section>
+<section class="services wrap" aria-labelledby="services-title">
+<h2 id="services-title">С чем можно обратиться</h2>
+<div class="service-list">
+<div>
+<h3>Сайт или доработка</h3>
+<p>Сайт компании, формы заявок, админка, новые страницы и функции в существующем проекте.</p>
+</div>
+<div>
+<h3>Бот и автоматизация</h3>
+<p>Приём заявок, уведомления, работа с таблицами и подключение внешних сервисов.</p>
+</div>
+<div>
+<h3>Данные и расчёты</h3>
+<p>Сбор и обработка данных, выгрузки в Excel, калькуляторы и внутренние инструменты.</p>
+</div>
+</div>
+</section>
+<section class="approach wrap" id="approach" aria-labelledby="approach-title">
+<h2 id="approach-title">Как будем работать</h2>
+<ol>
+<li>
+<h3>Разберём задачу</h3>
+<p>Пришлите описание, ссылку или пример. Если есть Excel, макет или ТЗ, посмотрю их.</p>
+</li>
+<li>
+<h3>Зафиксируем объём</h3>
+<p>Договоримся, что должно получиться, сколько это стоит и когда будет готово. Большую задачу разделим на этапы.</p>
+</li>
+<li>
+<h3>Проверим и запустим</h3>
+<p>Покажу результат, проверим нужные сценарии. Передам исходники и инструкцию; размещение и поддержку обсудим заранее.</p>
+</li>
+</ol>
+</section>
+<section class="contact wrap" id="contact" aria-labelledby="contact-title">
+<h2 id="contact-title">Что нужно сделать?</h2>
+<p>Напишите своими словами. Можно начать с небольшой задачи.</p><a class="button" href="https://t.me/lMeXaNl" target="_blank" rel="noopener noreferrer">Написать в Telegram <span aria-hidden="true">↗</span></a><a class="kwork" href="https://kwork.ru/user/lmexanl" target="_blank" rel="noopener noreferrer">Или через Kwork ↗</a>
+</section>
+</main>
+<footer class="footer wrap"><span>Ярослав Мишуков</span><span>Разработка · Новосибирск</span><a href="#main">В начало ↑</a>
+</footer>
+</body></html>
