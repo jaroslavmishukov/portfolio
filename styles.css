@@ -666,7 +666,7 @@ details p {
 #lumir,#ozero,#automation,#business-tools{scroll-margin-top:1rem}
 
 /* Screenshots of the MGP Metal project. */
-.mgp-screens{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.85rem,2.1vw,1.5rem)}
-.mgp-screens img{aspect-ratio:1473 / 729;object-fit:contain;background:#101010}
+.project-gallery{grid-template-columns:minmax(0,1fr);gap:clamp(1rem,3vw,2rem)}
+.project-gallery img{display:block;width:100%;height:auto;aspect-ratio:auto;object-fit:contain}
 .mgp-caption{margin-top:1rem}
-@media(max-width:767px){.mgp-screens{grid-template-columns:1fr}}
+
