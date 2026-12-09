@@ -654,3 +654,13 @@ details p {
     transition:none!important
   }
 }
+
+/* Case navigation and the text-based store overview. */
+.case-nav{display:flex;flex-wrap:wrap;gap:.55rem .75rem;margin:.75rem 0 1.65rem}
+.case-nav a{color:inherit;text-decoration:none;padding:.38em .8em;border:1px solid currentColor;border-radius:999px;font-size:.88rem}
+.case-nav a:hover,.case-nav a:focus-visible{text-decoration:underline;text-underline-offset:.2em}
+.lumir-case{align-items:center}
+.case-schematic{background:#edf1ef;border:1px solid #dfe7df;border-radius:1rem;padding:clamp(1rem,3vw,1.8rem);min-width:0}
+.case-schematic .eyebrow{margin:0 0 .65rem}
+.case-features{margin:0;padding-inline-start:1.15rem;display:grid;gap:.42rem}
+#lumir,#ozero,#automation,#business-tools{scroll-margin-top:1rem}

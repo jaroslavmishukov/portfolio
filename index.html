@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ярослав Мишуков — сайты, боты и автоматизация</title>
-<meta name="description" content="Сайты с админкой, Telegram-боты и внутренние инструменты для бизнеса. Примеры работ: СерБирия, система бронирования, Nova Flow.">
+<meta name="description" content="Сайты, Telegram-боты и внутренние инструменты Ярослава Мишукова. Кейсы: ЛюМир, СерБирия, бронирование, редакционные боты и производственный учёт.">
 <meta name="theme-color" content="#f6f7f9">
 <meta property="og:title" content="Ярослав Мишуков — сайты, боты и автоматизация">
 <meta property="og:description" content="От небольшой доработки до внутренней системы. Посмотрите проекты и напишите о своей задаче.">
@@ -28,8 +28,30 @@
 </section>
 <section class="work wrap" id="work" aria-labelledby="work-title">
 <h2 id="work-title">Примеры работ</h2>
-<article class="case" id="serbiriya">
+<nav class="case-nav" aria-label="Кейсы портфолио"><a href="#lumir">Сайты</a><a href="#ozero">Бронирование</a><a href="#automation">Боты</a><a href="#business-tools">Учёт и сервисы</a></nav>
+<article class="case" id="lumir">
 <div class="case-heading"><span class="case-number">01 /</span>
+<h3>ЛюМир</h3><span class="status">Сайт бренда</span>
+</div>
+<div class="case-body lumir-case">
+<div>
+<p class="case-type">Витрина бренда лакомств для собак</p>
+<p>Разработал сайт с каталогом и карточками товаров. Варианты веса сгруппированы в одной карточке, а общий поиск находит товары, категории и статьи. Для магазинов сделал отдельный раздел с оптовым прайсом.</p>
+<a class="text-link" href="https://lyumir.ru/" target="_blank" rel="noopener noreferrer">Открыть сайт ↗</a>
+</div>
+<div class="case-schematic">
+<p class="eyebrow">Как устроена витрина</p>
+<ul class="case-features" aria-label="Разделы сайта">
+<li>Каталог и выбор фасовки</li>
+<li>Общий поиск по сайту</li>
+<li>Раздел для магазинов</li>
+<li>Ссылки на товары на Ozon</li>
+</ul>
+</div>
+</div>
+</article>
+<article class="case" id="serbiriya">
+<div class="case-heading"><span class="case-number">02 /</span>
 <h3>СерБирия</h3><span class="status">Сайт работает</span>
 </div>
 <a class="project-image" href="https://xn--90ahka1bcc2j.xn--p1ai/" target="_blank" rel="noopener noreferrer" aria-label="Открыть сайт НКО СерБирия"><img src="assets/serbiriya.png" alt="Главная страница НКО СерБирия" fetchpriority="high" width="1440" height="1000"></a>
@@ -45,7 +67,7 @@
 </div>
 </article>
 <article class="case" id="ozero">
-<div class="case-heading"><span class="case-number">02 /</span>
+<div class="case-heading"><span class="case-number">03 /</span>
 <h3>Озеро Гармония Чудес</h3><span class="status">Ожидает внедрения</span>
 </div>
 <div class="ozero-layout">
@@ -66,15 +88,36 @@
 </div>
 </article>
 <div class="own-projects" id="automation">
-<h3>Собственные проекты</h3>
+<h3>Боты и работа с контентом</h3>
 <div class="own-grid">
-<article><span class="project-index">03 / Telegram</span>
-<h4>Nova Flow</h4>
-<p>Сервис подписок через Telegram-бота. Оплата, управление доступом и подписками, администрирование сервиса.</p><a class="text-link" href="https://t.me/nova_flow_bot" target="_blank" rel="noopener noreferrer">Открыть бота ↗</a>
+<article id="lumir-media"><span class="project-index">04 / Редакционный бот</span>
+<h4>Бот для соцсетей «ЛюМир»</h4>
+<p>Редактор отправляет в Telegram ссылку или ролик. Бот проверяет, не был ли материал уже добавлен, готовит черновик подписи и показывает предпросмотр. До согласования пост не публикуется.</p>
+<p>Сделал очередь материалов и подтверждение публикации. Подготовил адаптеры для VK и MAX; предпросмотр проверен в Telegram.</p>
 </article>
-<article><span class="project-index">04 / Работа с контентом</span>
+<article id="fun3h"><span class="project-index">05 / Telegram-контент</span>
 <h4>Fun3h</h4>
-<p>Сбор материалов из источников, подготовка публикаций и отправка в Telegram по расписанию.</p><a class="text-link" href="https://t.me/Fun3h" target="_blank" rel="noopener noreferrer">Открыть канал ↗</a>
+<p>Сбор материалов из нескольких источников, отсев повторов и модерация в Telegram. Одобренные материалы попадают в очередь публикации по расписанию.</p>
+<a class="text-link" href="https://t.me/Fun3h" target="_blank" rel="noopener noreferrer">Открыть канал ↗</a>
+</article>
+<article id="nova-flow"><span class="project-index">06 / Подписки</span>
+<h4>Nova Flow</h4>
+<p>Разработал Telegram-бота с подписками: оплата, выдача доступа и администрирование.</p>
+<a class="text-link" href="https://t.me/nova_flow_bot" target="_blank" rel="noopener noreferrer">Открыть бота ↗</a>
+</article>
+</div>
+</div>
+<div class="own-projects" id="business-tools">
+<h3>Внутренние инструменты и цифровые сервисы</h3>
+<div class="own-grid">
+<article id="lumir-production"><span class="project-index">07 / Производственный учёт</span>
+<h4>Учёт партий «ЛюМир»</h4>
+<p>Разработал локальную систему учёта партий, остатков и фасовки. Добавил печать этикеток с Data Matrix и проверку кода при сканировании, в том числе защиту от повторного учёта.</p>
+</article>
+<article id="digital-keys"><span class="project-index">08 / Выдача цифрового продукта</span>
+<h4>Проектные PDF по QR-коду</h4>
+<p>Разработал систему выдачи архитектурных проектов. Покупатель открывает ссылку по QR-коду, входит по почте и активирует одноразовый код. После активации PDF остаётся в личном кабинете для повторного скачивания.</p>
+<p>Первая версия подготовлена к развёртыванию.</p>
 </article>
 </div>
 </div>
