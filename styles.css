@@ -670,3 +670,7 @@ details p {
 .project-gallery img{display:block;width:100%;height:auto;aspect-ratio:auto;object-fit:contain}
 .mgp-caption{margin-top:1rem}
 
+.ozero-gallery-title{margin:1.75rem 0 .4rem;font-size:clamp(1.15rem,2.4vw,1.45rem);line-height:1.25}
+.ozero-gallery-note{margin-top:0}
+.ozero-staff{margin-top:1.5rem}
+.ozero-staff .dashboard{margin-top:1rem}
