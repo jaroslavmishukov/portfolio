@@ -664,3 +664,9 @@ details p {
 .case-schematic .eyebrow{margin:0 0 .65rem}
 .case-features{margin:0;padding-inline-start:1.15rem;display:grid;gap:.42rem}
 #lumir,#ozero,#automation,#business-tools{scroll-margin-top:1rem}
+
+/* Screenshots of the MGP Metal project. */
+.mgp-screens{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.85rem,2.1vw,1.5rem)}
+.mgp-screens img{aspect-ratio:1473 / 729;object-fit:contain;background:#101010}
+.mgp-caption{margin-top:1rem}
+@media(max-width:767px){.mgp-screens{grid-template-columns:1fr}}
