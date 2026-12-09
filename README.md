@@ -6,6 +6,7 @@
 
 - ЛюМир: витрина бренда, каталог, поиск и раздел для магазинов.
 - СерБирия: сайт НКО и обслуживание.
+- MGP Metal / Цифровой ЗМК: перенос четырёх разделов, страницы объектов и квиз для заявок. Передано на приёмку.
 - Озеро Гармония Чудес: система бронирования, ожидающая внедрения.
 - Боты для соцсетей «ЛюМир», Telegram-контента Fun3h и подписок Nova Flow.
 - Производственный учёт партий и сервис выдачи архитектурных PDF.
@@ -29,6 +30,6 @@ python -m http.server 8765 --bind 127.0.0.1
 
 Адрес: https://jaroslavmishukov.github.io/portfolio/
 
-Ссылки на отдельные разделы: #lumir, #serbiriya, #ozero, #automation, #business-tools, #engineering.
+Ссылки на отдельные разделы: #lumir, #serbiriya, #mgp-metal, #ozero, #automation, #business-tools, #engineering.
 
 Контакты: https://t.me/lMeXaNl · https://kwork.ru/user/lmexanl
